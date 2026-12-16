@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9e5dc">
+<title>半押し職人</title>
+<meta name="description" content="スイッチの真ん中を3秒キープする、絶妙な力加減のブラウザゲーム。">
+<link rel="canonical" href="https://eirian218-lab.github.io/hanoshi-game/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="半押し職人">
+<meta property="og:description" content="パチッとなる、その一歩手前。スイッチを真ん中で3秒キープできる？">
+<meta property="og:url" content="https://eirian218-lab.github.io/hanoshi-game/">
+<meta property="og:image" content="https://eirian218-lab.github.io/hanoshi-game/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="半押し職人 — パチッとなる、その一歩手前。真ん中で3秒キープ！">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="半押し職人">
+<meta name="twitter:description" content="パチッとなる、その一歩手前。真ん中で3秒キープ！">
+<meta name="twitter:image" content="https://eirian218-lab.github.io/hanoshi-game/og-image.jpg">
+<meta name="twitter:image:alt" content="半押し職人 — 真ん中で3秒キープ！">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+ <header class="header">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i></span><div><h1>半押し職人</h1><p>パチッとなる、その一歩手前。</p></div></div>
+  <div class="sound-controls"><button class="sound" id="sound" type="button" aria-label="音を消す" aria-pressed="false"><span id="soundIcon">♫</span><span id="soundText">音 ON</span></button><button class="sound-test" id="soundTest" type="button">パチッ！試聴</button><span id="soundMessage" class="sound-message" role="status" hidden></span></div>
+ </header>
+ <div class="records" aria-label="あなたの記録">
+  <div><span>ステージ</span><strong id="stageNumber">01</strong></div>
+  <div><span>連続成功</span><strong id="streak">0<small> 回</small></strong></div>
+  <div><span>最高到達</span><strong id="best">01</strong></div>
+ </div>
+ <section class="game" aria-label="スイッチゲーム">
+  <div class="game-head"><div><p class="stage-label" id="stageLabel">STAGE 01</p><h2 id="stageName">標準スイッチ</h2><p class="stage-feel" id="stageFeel">素直なバネ</p></div><div class="difficulty"><span>難易度</span><div id="difficulty" aria-label="難易度1"><i class="filled"></i><i></i><i></i><i></i><i></i></div></div></div>
+  <div class="scene" id="scene">
+   <div class="wall-light"></div>
+   <div class="hint" id="hint"><span class="finger">☝</span> 指でつかんで、下へゆっくり</div>
+   <div class="playfield">
+    <div class="plate" id="plate">
+     <div class="screw screw-top"></div><div class="screw screw-bottom"></div>
+     <div class="switch-bed"><div class="recess"></div><div class="toggle-collar" aria-hidden="true"><span class="toggle-letter top-letter">I</span><span class="toggle-letter bottom-letter">O</span><i class="collar-base"></i><i class="collar-rim"></i></div>
+      <div id="switch" class="switch-touch" tabindex="0" role="slider" aria-label="スイッチの押し具合。下方向へドラッグ。キーボードは上下キー。" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-orientation="vertical">
+       <div class="rocker" id="rocker">
+        <div class="rocker-edge rocker-top"></div><div class="rocker-edge rocker-bottom"></div>
+        <div class="rocker-face"><div class="surface-sheen"></div><span class="on-mark">I</span><span class="off-mark">O</span><span class="seam"></span><span class="switch-led"></span></div><div class="toggle-mechanism" aria-hidden="true"><div class="toggle-stem"></div><div class="toggle-cap"></div></div>
+       </div>
+      </div>
+     </div><span class="plate-brand" id="plateBrand">H A N O S H I</span>
+    </div>
+    <div class="meter" id="meter">
+     <div class="meter-label">押し具合</div>
+     <div class="meter-wrap">
+      <span class="meter-text meter-off">OFF</span><span class="meter-text meter-mid">中央</span><span class="meter-text meter-on">ON</span>
+      <div class="meter-track"><div class="marks"></div><div class="target-band" id="targetBand"></div><div class="center-tick"></div><div class="meter-marker" id="meterMarker"></div></div>
+     </div>
+     <div class="meter-num"><span id="meterValue">0</span><small>%</small></div>
+    </div>
+   </div>
+   <div class="scene-footer"><div class="switch-state"><span class="state-dot" id="stateDot"></span><span id="stateText">OFF</span></div><p id="gestureNote">押しすぎないように調整しよう</p></div>
+  </div>
+  <div class="status" id="statusPanel">
+   <div class="status-copy"><span id="statusTitle">真ん中で止めよう</span><p id="statusDetail">緑の範囲に入れたまま3秒キープ！</p></div>
+   <div class="timer" aria-label="キープ時間"><strong id="time">0.0</strong><span>/ 3.0 秒</span></div>
+   <div class="progress"><div id="holdBar"></div></div>
+  </div>
+  <div class="result" id="result" hidden role="status">
+   <div class="result-icon" id="resultIcon">✓</div><div><h3 id="resultTitle">成功！</h3><p id="resultDetail"></p></div><button id="resultButton" class="primary" type="button">次のステージ</button>
+  </div>
+ </section>
+ <button class="back-challenge" id="backChallenge" type="button" hidden>本番に戻る</button>
+ <details class="collection" id="collection"><summary>スイッチ一覧・練習 <span>10種類</span></summary><p>好きなスイッチを選んで練習できます。記録には反映されません。</p><div class="switch-list" id="switchList"></div></details>
+ <div class="instructions"><h2>遊び方</h2><div><span class="instruction-number">1</span><p>スイッチをつかんで下にゆっくり動かす。</p></div><div><span class="instruction-number">2</span><p>目盛りの緑の範囲で、指を離さず3秒キープ。</p></div><div><span class="instruction-number">3</span><p>押しすぎてパチッと入ると失敗。指を離しても戻ってしまう。</p></div></div>
+ <footer><button id="reset" type="button">最初から挑戦</button><span>キーボード：上下キーで調整・Escで指を離す</span></footer>
+</main>
+<audio id="clickMedia" preload="auto" src="switch-click-v5.wav" playsinline hidden></audio>
+<audio id="returnMedia" preload="auto" src="switch-return-v5.wav" playsinline hidden></audio>
+<audio id="startMedia" preload="auto" src="switch-start-v5.wav" playsinline hidden></audio>
+<script type="module" src="game.mjs?v=5"></script>
+</body>
+</html>
